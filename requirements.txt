@@ -1,4 +1,5 @@
-# WIMID preprocessing notebook (wimid_preprocessing.ipynb)
+# Python steps of the pipeline: wimid_preprocessing.ipynb (01), 01g Gate 1, 02 calibration,
+# 03 derived tables, 04 RQ2 signal signature. R steps (05–07) are set up by setup_r_env.R.
 # Tested with Python 3.13 and the versions in the comments.
 # Lower bounds: scipy.signal.oaconvolve with `axes` needs scipy >= 1.4;
 # parquet I/O needs pyarrow.
@@ -9,10 +10,10 @@ scipy>=1.10          # tested 1.18.1
 pyarrow>=14          # tested 26.0.1
 matplotlib>=3.7      # tested 3.11.2
 
-# to run the notebook
+# to run the notebooks
 jupyterlab>=4.0
 ipykernel>=6.0       # tested 7.4.0
 
-# step 05 (RQ4): mixed models, PCA, LOSO elastic net
+# step 04 (RQ2): mixed models, PCA, leave-one-participant-out elastic net
 scikit-learn>=1.4
 statsmodels>=0.14
