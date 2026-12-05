@@ -3,7 +3,7 @@
 **Date:** 2026-12-02 · **Step:** 03_derived_tables · **Status:** answered
 
 ## Question
-RQ6 decomposes within-meal slowing into "fewer/shorter bouts" vs "slower eating within bouts". Step 03 must build `bouts.parquet` and the per-meal × phase table `bouts_phase.parquet` (`time_in_bouts_s`, `time_in_bouts_share`, `within_bout_rate_pm`). We need (a) the bout criterion, (b) how to treat single-gesture bouts, (c) how to split bout time across meal thirds.
+RQ3 (former RQ6; renumbered 2026-12-05) decomposes within-meal slowing into "fewer/shorter bouts" vs "slower eating within bouts". Step 03 must build `bouts.parquet` and the per-meal × phase table `bouts_phase.parquet` (`time_in_bouts_s`, `time_in_bouts_share`, `within_bout_rate_pm`). We need (a) the bout criterion, (b) how to treat single-gesture bouts, (c) how to split bout time across meal thirds.
 
 ## Findings
 - Splitting behaviour into bouts with a single inter-event-interval criterion is the standard approach in ethology: intervals shorter than the criterion are within-bout, longer ones separate bouts. The criterion is usually set at the break between two interval populations, on a log-survivorship plot or a histogram of log intervals (Sibly, Nott & Fletcher 1990; Tolkamp & Kyriazakis 1999, who recommend log-transforming the intervals). Plan §5.6 follows this: `BOUT_GAP_S` is set at the valley of the log inter-gesture-interval histogram (default 30 s) in step 02.

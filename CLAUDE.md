@@ -14,13 +14,14 @@ steps/
 ├── 01g_gate1_data_qc/
 ├── 02_calibration/
 ├── 03_derived_tables/
-├── 04_rq2_diary/
-├── 05_rq4_signal/
-├── 06_rq3_utensil/
-├── 07_rq5_rate/
-├── 08_rq6_slowing/
-└── 09_robustness/
+├── 04_rq2_signal/
+├── 05_rq1_utensil/
+├── 06_rq3_slowing/
+└── 07_robustness/
 ```
+
+The research questions are RQ1 (utensil effect), RQ2 (signal signature) and RQ3 (within-meal slowing). Steps are numbered in run order, so RQ2 (step 04) runs before RQ1 (step 05).
+Shared file names, columns and function contracts between steps are fixed in `steps/INTERFACES.md`.
 
 Each step folder has this layout:
 
@@ -34,8 +35,8 @@ steps/NN_<slug>/
 
 - Create the folder and its `STEP.md` **before** writing any code for that step.
 - A step reads only from `WIMID/`, `wimid_preprocessed/` or earlier steps' `outputs/`, and writes only to its own folder. Never write into another step's folder.
-- Files the plan names (such as `rq2_decisions.json`, `config_frozen.json`, `results/rq4/...`) go in that step's `outputs/`. Shared files the plan puts in `config/` (`config.json`, `config_frozen.json`) can stay in `config/`, but the step that writes them must say so in its `STEP.md`.
-- If a step is split into sub-steps or a new feature is added to a plan, it gets its own folder too (e.g. `05a_rq4_classifier/`), and the plan is updated to list it.
+- Files the plan names (such as `rq1_count_decisions.json`, `config_frozen.json`, `results/rq2/...`) go in that step's `outputs/`. Shared files the plan puts in `config/` (`config.json`, `config_frozen.json`) can stay in `config/`, but the step that writes them must say so in its `STEP.md`.
+- If a step is split into sub-steps or a new feature is added to a plan, it gets its own folder too (e.g. `04a_rq2_classifier/`), and the plan is updated to list it.
 - Do not move the existing `wimid_preprocessing.ipynb` or `wimid_preprocessed/` without asking. `steps/01_preprocessing/STEP.md` points to them instead.
 
 ### STEP.md template
@@ -62,7 +63,7 @@ steps/NN_<slug>/
 ```
 
 Keep the status, the check results and the decisions log up to date as work progresses.
-Every deviation from the plan or from `config_frozen.json` must also be listed in `steps/09_robustness/STEP.md` (the plan's deviations log).
+Every deviation from the plan or from `config_frozen.json` must also be listed in `steps/07_robustness/STEP.md` (the plan's deviations log).
 
 ## Rule 2: research is documented in its own .md file
 

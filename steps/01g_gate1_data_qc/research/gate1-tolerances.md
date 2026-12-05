@@ -18,7 +18,7 @@ Plan §4 states several criteria loosely ("~528 h", "roughly 20–300 deg/s", "~
 - **1.4:** keep the plan's strict 0.95–1.05 g (the plan does not say "roughly"), so `passed` is False when any file is outside. A separate units test (every file's median |acc| in 0.5–2 g) decides whether the failure is blocking: if units are g, the failure is recorded as a sensor offset, the files are listed in `gate1_file_checks.csv`, no rescale and no exclusion. If any file is outside 0.5–2 g, units are suspect and the gate is blocking (rescale in stage 01 and rerun).
 - **1.5:** "roughly 20–300" becomes hard bounds 10–500 deg/s (a factor ≈ 2 / 1.7 outside the nominal range, still ≥ 2× above the rad/s ceiling of 5). Files outside the nominal 20–300 are listed in the check's `value` text but do not fail it. A file < 10 deg/s is reported as suspected rad/s.
 - **1.6 outside meals:** per participant, labelled eating time outside every diary meal ≤ max(60 s, 1 % of that participant's in-meal labelled eating time). The 60 s floor covers boundary rounding (≈ 13 s worst case for the whole dataset, see above) with margin; the 1 % term scales with how much a participant eats. A participant above the threshold gets an exclusion row (unit_type `participant`, applies_to `sensitivity`).
-- These numbers are listed as deviations/operationalisations in `STEP.md` and must be copied to `steps/09_robustness/STEP.md`.
+- These numbers are listed as deviations/operationalisations in `STEP.md` and must be copied to `steps/07_robustness/STEP.md` (the robustness step was step 09 before the 2026-12-05 rework).
 
 ## Sources
 - WIMID v1.0 README (`WIMID/WIMID/README.md`), Zenodo record of the WIMID dataset; Stankoski et al. (2021), *Sensors*.

@@ -22,7 +22,9 @@
 Notebook: `02_calibration.ipynb` (Python, kernel `python3`). Seed: `CALIB_SEED = 2026`, set in the first code cell.
 
 ## Goal
-Set the stage-01 `CHECK` parameters once, on a calibration subset of participants that the confirmatory RQ5/RQ6 estimates will not reuse, and then lock them in `config/config_frozen.json` with a recorded hash. The parameters are the axis convention (`ROLL_GYRO_AXIS`, pitch sign), the pitch-peak prominence (`PEAK_PROM_DEG`), the gyroscope low-pass cutoff (`GYRO_LP_HZ`), the sedentary threshold (`SEDENTARY_ACC_SD_G`) and the RQ6 bout gap (`BOUT_GAP_S`). After this step, any threshold change must be logged as a deviation in `steps/09_robustness/STEP.md`.
+Set the stage-01 `CHECK` parameters once, on a calibration subset of participants, and then lock them in `config/config_frozen.json` with a recorded hash. The calibration participants are excluded from the signal-based confirmatory estimates (RQ1 secondary, RQ3) and kept in the diary-based RQ1 primary analysis (plan §5.1). The parameters are the axis convention (`ROLL_GYRO_AXIS`, pitch sign), the pitch-peak prominence (`PEAK_PROM_DEG`; drives gesture detection for RQ1 secondary and RQ3), the gyroscope low-pass cutoff (`GYRO_LP_HZ`), the sedentary threshold (`SEDENTARY_ACC_SD_G`; defines RQ2's primary contrast set) and the RQ3 bout gap (`BOUT_GAP_S`). After this step, any threshold change must be logged as a deviation in `steps/07_robustness/STEP.md`.
+
+RQ IDs follow the 2026-12-05 renumbering: RQ1 = utensil effect (former RQ3), RQ2 = signal signature (former RQ4), RQ3 = within-meal slowing (former RQ6); see `steps/INTERFACES.md`.
 
 ## Checks / gate criteria
 - [ ] Calibration subset drawn with a fixed, recorded seed — result: _pending run_
@@ -30,8 +32,8 @@ Set the stage-01 `CHECK` parameters once, on a calibration subset of participant
 - [ ] Re-implemented detector reproduces stage-01 `meals_signal.n_gestures` at the stage-01 prominence for every calibration meal — result: _pending run_
 - [ ] `PEAK_PROM_DEG` chosen by minimum median |log(gestures / diary count)| on the counted calibration meals — result: _pending run_
 - [ ] `GYRO_LP_HZ` 3 / 5 / 8 Hz compared on roll features; 5 Hz kept unless materially different — result: _pending run_
-- [ ] `SEDENTARY_ACC_SD_G` from the trough of the log `acc_dyn_sd_g` density (non-eating windows) — result: _pending run_
-- [ ] `BOUT_GAP_S` from the valley of the log inter-gesture-interval density within calibration meals — result: _pending run_
+- [ ] `SEDENTARY_ACC_SD_G` (defines RQ2's primary contrast set) from the trough of the log `acc_dyn_sd_g` density (non-eating windows) — result: _pending run_
+- [ ] `BOUT_GAP_S` (RQ3 bout gap) from the valley of the log inter-gesture-interval density within calibration meals — result: _pending run_
 - [ ] `config/config_frozen.json` written and its SHA-256 recorded in `outputs/config_frozen.sha256` and the report — result: _pending run_
 - [ ] **Manual follow-up (plan §5 step 7):** stage 01 rerun with frozen values, then Gate 1 rerun — result: _not done_
 
@@ -51,11 +53,15 @@ This step does **not** edit `wimid_preprocessing.ipynb`. After `02_calibration.i
 - 2026-12-02: the sedentary and bout-gap thresholds use a Gaussian KDE valley (Scott's bandwidth) on log10 values, with a fall-back to the default when no clear second mode or valley is found. Non-eating windows are those with `label_frac == 0` (stage 01's diagnostic plot used `~eating`). Research: research/histogram-valley-detection.md
 - 2026-12-02: plan's `results/calibration_report.md` is written to `steps/02_calibration/outputs/calibration_report.md` (CLAUDE.md Rule 1).
 - 2026-12-02: the notebook refuses to overwrite an existing `config/config_frozen.json` with different content unless `ALLOW_OVERWRITE_FROZEN = True`, because any change after the freeze is a deviation.
+- 2026-12-05: scope narrowed to RQ1–RQ3 and RQs renumbered (plan scope section, `steps/INTERFACES.md`). The calibration participants are now reported as excluded from the signal-based confirmatory estimates (RQ1 secondary, RQ3) and kept in the diary-based RQ1 primary analysis (previously "excluded from the RQ5/RQ6 confirmatory estimates"). Changed in the notebook text, the `calibration_subset.json` note and the calibration report text. Calibration method, constraints, seed and thresholds are unchanged. Research: research/calibration-subset-choice.md (update 2026-12-05)
+- 2026-12-05: `BOUT_GAP_S` is labelled the RQ3 bout gap (former RQ6) and `SEDENTARY_ACC_SD_G` as defining RQ2's primary contrast set (former RQ4), following plan §5.5–5.6. No change in method.
+- 2026-12-05: the notebook now reads `diary_clean` and `meals_signal` with an explicit column list (`meal_id, participant, meal_start_ms, meal_end_ms, duration_min, intake_count, count_missing` and `meal_id, coverage, label_agreement, n_gestures`), so the columns dropped from stage 01 (plan §3) are never read even if an older parquet still holds them. The notebook did not use any dropped column before; results are unchanged.
+- 2026-12-05: references to the robustness step changed from `steps/09_robustness/` to `steps/07_robustness/` (folder renamed by the rework).
 
-All deviations above must also be listed in `steps/09_robustness/STEP.md`.
+All deviations above must also be listed in `steps/07_robustness/STEP.md`.
 
 ## Research
-- [calibration-subset-choice](research/calibration-subset-choice.md) — 2 random participants from a constrained pair list; seed recorded.
+- [calibration-subset-choice](research/calibration-subset-choice.md) — 2 random participants from a constrained pair list; seed recorded. Exclusion scope updated 2026-12-05 (signal-based RQ1 secondary and RQ3 only).
 - [axis-convention-check](research/axis-convention-check.md) — per-axis gyro RMS during eating + a pitch-sign check against the diary counts; human confirms.
 - [peak-prominence-grid](research/peak-prominence-grid.md) — exact re-implementation of the stage-01 `find_peaks` call; criterion median |log ratio|.
 - [gyro-cutoff-comparison](research/gyro-cutoff-comparison.md) — material difference = ΔAUC ≥ 0.05 on the mean of the roll features.
